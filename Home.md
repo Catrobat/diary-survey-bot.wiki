@@ -1,2 +1,5 @@
-# Welcome to the diary-survey-bot wiki!
+## Welcome to the diary-survey-bot wiki!
+
+***
+
 
