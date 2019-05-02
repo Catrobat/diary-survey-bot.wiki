@@ -1,8 +1,25 @@
 ## Administration Guide
+
+- [Administration Guide](#administration-guide)
+  * [Introduction:](#introduction-)
+  * [Data Structure:](#data-structure-)
+    + [Survey format:](#survey-format-)
+      - [Properties of day node:](#properties-of-day-node-)
+    + [Properties of block node:](#properties-of-block-node-)
+    + [Properties of question node:](#properties-of-question-node-)
+  * [survey-editor](#survey-editor)
+    + [About](#about)
+    + [Launch](#launch)
+    + [Usage](#usage)
+      - [Creating a Project](#creating-a-project)
+      - [Configuration](#configuration)
+    + [Main/Day View](#main-day-view)
+    + [Block/Question View](#block-question-view)
+    + [Templates](#templates)
+  * [Workflow Suggestion](#workflow-suggestion)
+
 ### Introduction:
 The first version of the diary-survey-bot required editing the survey as a json files. While it did work fine, it was always clear that this way was not feasible for bigger projects. Therefore the survey-editor was created. While still using the same format it makes the whole process of creating surveys a lot more smooth and it should catch most errors while still allowing a lot of flexibility.
-
-
 
 ### Data Structure:
 The graphic below should give you a quick overview of the basic data structure that is used for the surveys:
@@ -162,7 +179,7 @@ Read more about custom keyboards here.
 
 #### Main/Day View
 ![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/main-view.png)
-The main view is divided by three columns. The left allows you to open the project,
+The main/day view is divided by three columns. The left allows you to open the project,
 add/remove languages and access the settings.
 
 The center column displays all the days of the surveys. The number of the day is an
@@ -173,7 +190,37 @@ day number while retaining the relative offset between the days.
 The right column displays all of the properties of the selected day. The block list can be
 reordered via drag-and-drop. The blocks of day can be accessed via this list.
 
+The coloring of the list items indicates its status.
+**Green:** free (of detectable) errors. **Red:** has some errors.
+This is the same for the Block/Question View.
+
 #### Block/Question View
 ![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/block-view.png)
+The block/question view is has a column on the left that lets you
+cycle through the questions of the block. One thing to note is, that
+**you are responsible** for the correct time order of the blocks since
+they are keywords and therefore are not automatically checkable.
 
+The main-window lets you edit the selected questions in all languages.
+The command/meta/variable properties will be the same for all languages and
+therefore set across them all.
 
+For more information on condition/condition_required/commands/ see the the
+data-structure description above.
+
+#### Templates
+![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/template-pattern.png)
+There is a very simple method to create templates for reoccurring
+days/blocks/questions/choices. You can find the pattern in the image above
+for spread across the applications for all those possible reoccurring
+models. If you have the impression while editing you survey that you
+might need this model again simple name it and store it. To reuse it
+later simply load it then and the properties of the model will take on the
+properties of the template.
+
+### Workflow Suggestion
+1. Start with the default-language and try to get it as close to the final
+one as possible.
+2. Now you may add the additional languages and they will be marked as
+"to be translated" this allows you to track your progress easier.
+3. When finished adjust the settings of the bot to your studies needs. 
