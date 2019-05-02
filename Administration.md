@@ -1,1 +1,127 @@
-# Admin Guide
+## Administration Guide
+### Introduction:
+The first version of the diary-survey-bot required writing the survey as a json files. While it did work fine, it was always clear that this way was not feasible for bigger projects. Therefore the survey-editor was created. It makes the whole process of creating surveys a lot more smooth and it should catch most errors while still allowing a lot of flexibility. 
+
+### Data Structure:
+The graphic below should give you a quick overview of the basic data structure that is used for the surveys:
+![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/data-structure.jpg)
+
+#### Survey format:
+
+##### Key description for day node:
+
+- **day:** Represents the day of the study. Make sure to put the day elements in
+ascending order.
+- **blocks:** Contains a list of block nodes.
+- **meta:** Contains meta information for better overview (not mandatory).
+
+*Example day:*
+```
+  {
+    "day": 1,
+    "blocks":
+    [
+      {
+            -- block node --
+      },
+      {
+            -- block node --
+      }      
+    ]
+  }
+```
+#### Key description for block node:
+- **time:** currently this element awaits a keyword, that is defined in
+**SCHEDULE_INTERVALS** in the admin/settings.py file. There you can define
+your own time intervals in the format **["hh:mm", "hh:mm"]** or fixed schedules in the format **"hh:mm"**.
+Make sure to make your **interval at least 30min long**.
+
+- **settings:** Here certain properties for a block can be set.
+List of current options:
+- *MANDATORY:* Marks the block as mandatory. The next block is only getting
+scheduled when the current block is complete and a question contains the command: Q_ON
+- **questions:** Contains all the question elements of the block.
+- **meta:** Contains meta information for better overview (not mandatory). 
+
+*Example block:*
+```
+{
+  "time": "TIME_KEYWORD",
+  "settings": [["MANDATORY"]],
+  "questions":
+  [
+    {
+        -- question node --
+    },
+    {
+        -- question node --
+    }
+  ]
+}
+```
+#### Key description for question nodes:
+
+- **text:** contains the message text, that shall be asked
+- **choice:** contains nested lists of answer possibilities which are
+used to create a custom keyboard within Telegram. Dynamic keyboards can be
+created within the python file survey/keyboard_presets.py and have to be
+registered in the CUSTOM_KEYBOARD dictionary.
+- **condition:** Conditions can be used to give questions certain requirements.
+If a user does not fulfill given requirements the question will be skipped for him.
+Multiple conditions are possible.
+- **condition_required:** Previously defined conditions can be put here and
+if the user does not fulfill them the question will be skipped for him.
+- **commands:** Commands are basically signals for the program to trigger special
+events. List of all (current) commands and their usage:  
+  -  *FORCE_KB_REPLY:* The user has to choose an option from the Keyboard to proceed.  
+  -  *Q_ON:* See BLOCK settings - MANDATORY  
+  -  *COUNTRY:* Signals that the user will respond with his country:  Relevant for database.  
+  -  *AGE:* Signals that the user will respond with his age:      Relevant for database.  
+  -  *GENDER:* Signals that the user will respond with his gender:   Relevant for database.  
+  -  *TIMEZONE:* Signals that the user will respond with his timezone: Relevant for database.
+  - *["DATA", "DATA_NAME", "COMMAND"]:* Signals that a certain operation shall be executed onto a
+    custom datastructure. (See Survey Specific Functions).
+
+*Example question:*
+```
+{
+  "text": "Sample Text",
+  "choice": [
+    ["Sample Choice 1"],
+    ["Sample Choice 2"]
+  ],
+  "condition_required": ["#IDENTIFIER"],
+  "condition": [["Sample Choice 1", "#IDENTIFIER"]],
+  "commands": [["FORCE_KB_REPLY"],["COUNTRY"]]
+}
+```
+
+
+
+### survey-editor
+#### About
+
+The survey-editor is written in python3 using the pyqt5 Qt wrapper. It should
+work on most platforms and delivers an alternative way of generating surveys.
+Understanding the functionalities of the bot will make navigating and designing
+your surveys a lot easier. #### Launch
+
+There are two ways to use the survey-editor.
+
+1. Download the build and execute the survey-editor.py script.
+If it does not work check if you have installed all the
+prerequisites. (mainly pyqt5) pip3 install pyqt5
+
+2. Use the executable for Windows/Linux. In the directory tools/builds/
+you can find executables for the mentioned platforms which should function
+as standalone programs. If those do not work for your platform, you can easily
+create your own builds using pyinstaller.
+
+#### Usage
+
+##### Creating a Project
+Simply choose a folder for your project. If the folder is empty the
+program will prompt you with a default language choice. If given a a valid
+ISO-639 code your basic project is created. It will consist of a
+at least one question_set_xx.json, a config.json file and a template.json file.
+
