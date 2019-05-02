@@ -2,6 +2,8 @@
 ### Introduction:
 The first version of the diary-survey-bot required editing the survey as a json files. While it did work fine, it was always clear that this way was not feasible for bigger projects. Therefore the survey-editor was created. While still using the same format it makes the whole process of creating surveys a lot more smooth and it should catch most errors while still allowing a lot of flexibility.
 
+
+
 ### Data Structure:
 The graphic below should give you a quick overview of the basic data structure that is used for the surveys:
 ![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/data-structure.jpg)
@@ -77,11 +79,11 @@ registered in the CUSTOM_KEYBOARD dictionary.
 the .csv file for better analysis and navigation. (not mandatory)
 - **condition:** Conditions can be used to store certain requirements that can
 be used in the future.  
-(Example: User says he is single: "condition": [["single", "#is_single"]])
+(Example: User says he is single: `"condition": [["single", "#is_single"]]`)
 - **condition_required:** Previously defined conditions can be put here and
 if the user does not fulfill them the question will be skipped for him.
 (Example: User said he is single earlier. Only ask this question if user is single
-"condition_required": ["#is_single"])
+`"condition_required": ["#is_single"]`)
 - **commands:** Commands are basically signals for the program to trigger special
 events. List of all (current) commands and their usage:
   -  *FORCE_KB_REPLY:* The user has to choose an option from the Keyboard to proceed.
@@ -114,7 +116,7 @@ events. List of all (current) commands and their usage:
 The survey-editor is written in python3 using the pyqt5 Qt wrapper. It should
 work on most platforms and delivers an alternative way of generating surveys.
 Understanding the functionalities of the bot will make navigating and designing
-your surveys a lot easier. 
+your surveys a lot easier.
 
 #### Launch
 
@@ -137,3 +139,27 @@ Simply choose a folder for your project. If the folder is empty the
 program will prompt you with a default language choice. If given a a valid
 ISO-639 code your basic project is created. It will consist of a
 at least one question_set_xx.json, a config.json file and a template.json file.
+
+##### Configuration
+The config.json file of your project has the following format:
+```
+{
+  "default-language": "en",
+  "project-name": "example-project",
+  "custom-keyboards": [
+    KB_COUNTRY,
+    KB_TIMEZONE
+  ],
+  "editor-mode": "Translator"
+}
+```
+You can either edit the json-file directly or do it within the editor.
+
+`"custom-keyboards": []` : this list shall contain all custom/dynamic keyboards
+that are defined on the bot side.  
+Read more about custom keyboards here.  
+`"editor-mode": "Translator/Administrator"`: currently not implemented yet.
+
+#### Day View
+
+![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/main-view.png)
