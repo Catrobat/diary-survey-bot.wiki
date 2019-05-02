@@ -1,6 +1,6 @@
 ## Administration Guide
 ### Introduction:
-The first version of the diary-survey-bot required writing the survey as a json files. While it did work fine, it was always clear that this way was not feasible for bigger projects. Therefore the survey-editor was created. It makes the whole process of creating surveys a lot more smooth and it should catch most errors while still allowing a lot of flexibility.
+The first version of the diary-survey-bot required editing the survey as a json files. While it did work fine, it was always clear that this way was not feasible for bigger projects. Therefore the survey-editor was created. While still using the same format it makes the whole process of creating surveys a lot more smooth and it should catch most errors while still allowing a lot of flexibility.
 
 ### Data Structure:
 The graphic below should give you a quick overview of the basic data structure that is used for the surveys:
