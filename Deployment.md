@@ -1,20 +1,18 @@
 ## Deployment Guide
 
-<!-- TOC depthFrom:1 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-	- [Deployment Guide](#deployment-guide)
-		- [Introduction:](#introduction)
-			- [Prerequisites:](#prerequisites)
-			- [Getting an API Key](#getting-an-api-key)
-			- [Deployment Step-by-step](#deployment-step-by-step)
-		- [Bot settings](#bot-settings)
-			- [List of all elements in settings.py:](#list-of-all-elements-in-settingspy)
-			- [Dynamic keyboards:](#dynamic-keyboards)
-			- [Survey specific functions:](#survey-specific-functions)
-			- [Emojis in keyboards:](#emojis-in-keyboards)
-			- [Languages:](#languages)
+- [Deployment Guide](#deployment-guide)
+	- [Introduction:](#introduction)
+		- [Prerequisites:](#prerequisites)
+		- [Getting an API Key](#getting-an-api-key)
+		- [Deployment Step-by-step](#deployment-step-by-step)
+	- [Bot settings](#bot-settings)
+		- [List of all elements in settings.py:](#list-of-all-elements-in-settingspy)
+		- [Dynamic keyboards:](#dynamic-keyboards)
+		- [Survey specific functions:](#survey-specific-functions)
+		- [Emojis in keyboards:](#emojis-in-keyboards)
+		- [Languages:](#languages)
 
-<!-- /TOC -->
 
 ### Introduction:
 To host an instance of a diary-survey-bot yourself you need a device/server that is able to run python3, has access to internet and can run continuously for longer periods. Make sure that the device/server has access to Port 443.
