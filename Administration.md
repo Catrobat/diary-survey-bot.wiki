@@ -8,7 +8,7 @@ The graphic below should give you a quick overview of the basic data structure t
 
 #### Survey format:
 
-##### Key description for day node:
+##### Properties of day node:
 
 - **day:** Represents the day of the study. Make sure to put the day elements in
 ascending order.
@@ -33,7 +33,7 @@ ascending order.
     ]
   }
 ```
-#### Key description for block node:
+#### Properties of block node:
 - **time:** currently this element awaits a keyword, that is defined in
 **SCHEDULE_INTERVALS** in the admin/settings.py file. There you can define
 your own time intervals in the format **["hh:mm", "hh:mm"]** or fixed schedules in the format **"hh:mm"**.
@@ -65,7 +65,7 @@ scheduled when the current block is complete and a question contains the command
   ]
 }
 ```
-#### Key description for question nodes:
+#### Properties of question node:
 
 - **text:** Contains the message text, that shall be asked.
 - **meta:** Contains meta information for better overview (not mandatory).
