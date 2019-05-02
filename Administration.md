@@ -160,6 +160,20 @@ that are defined on the bot side.
 Read more about custom keyboards here.  
 `"editor-mode": "Translator/Administrator"`: currently not implemented yet.
 
-#### Day View
-
+#### Main/Day View
 ![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/main-view.png)
+The main view is divided by three columns. The left allows you to open the project,
+add/remove languages and access the settings.
+
+The center column displays all the days of the surveys. The number of the day is an
+offset to the start. The move buttons allow you to change the order of the days without
+changing the general schematic. The shift buttons allow you to increase/decrease the
+day number while retaining the relative offset between the days.
+
+The right column displays all of the properties of the selected day. The block list can be
+reordered via drag-and-drop. The blocks of day can be accessed via this list.
+
+#### Block/Question View
+![](https://github.com/Catrobat/diary-survey-bot/blob/master/docs/img/block-view.png)
+
+
